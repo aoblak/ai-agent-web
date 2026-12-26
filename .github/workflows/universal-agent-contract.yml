@@ -1,4 +1,4 @@
-name: Universal Bootstrap
+name: Universal Agent Contract
 
 on:
   pull_request:
@@ -11,13 +11,13 @@ on:
       - 'GEMINI.md'
       - 'llms.txt'
       - '.github/copilot-instructions.md'
-      - 'scripts/install_storage_bootstrap.py'
+      - 'scripts/install_storage_contract.py'
       - 'tests/test_master_prompt_contract.py'
       - 'tests/test_handoff_gate.py'
       - 'tests/test_oos_context.py'
       - 'scripts/oos_context.py'
       - 'docs/**'
-      - '.github/workflows/universal-bootstrap.yml'
+      - '.github/workflows/universal-agent-contract.yml'
   push:
     branches: [main]
     paths:
@@ -29,13 +29,13 @@ on:
       - 'GEMINI.md'
       - 'llms.txt'
       - '.github/copilot-instructions.md'
-      - 'scripts/install_storage_bootstrap.py'
+      - 'scripts/install_storage_contract.py'
       - 'tests/test_master_prompt_contract.py'
       - 'tests/test_handoff_gate.py'
       - 'tests/test_oos_context.py'
       - 'scripts/oos_context.py'
       - 'docs/**'
-      - '.github/workflows/universal-bootstrap.yml'
+      - '.github/workflows/universal-agent-contract.yml'
 
 permissions:
   contents: read
@@ -53,7 +53,7 @@ jobs:
       - name: Existing repository regression suite
         run: python -m unittest discover -s tests -v
       - name: Compile
-        run: python -m py_compile scripts/install_storage_bootstrap.py scripts/oos_context.py tests/test_master_prompt_contract.py tests/test_handoff_gate.py
+        run: python -m py_compile scripts/install_storage_contract.py scripts/oos_context.py tests/test_master_prompt_contract.py tests/test_handoff_gate.py
       - name: Context integrity
         run: python scripts/oos_context.py --root . validate
       - name: Storage installer smoke test
@@ -66,7 +66,7 @@ jobs:
           outside="$(mktemp -d)"
           ln -s "$outside/agent-target.md" "$tmp/AGENTS.md"
           ln -s "$outside/index-target.json" "$tmp/STORAGE_INDEX.json"
-          python scripts/install_storage_bootstrap.py "$tmp" > "$tmp/result.json"
+          python scripts/install_storage_contract.py "$tmp" > "$tmp/result.json"
           test -f "$tmp/MASTER_PROMPT.md"
           test -f "$tmp/AI_START_HERE.md"
           test -f "$tmp/STORAGE_MANIFEST.md"

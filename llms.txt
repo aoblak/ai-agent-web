@@ -1,4 +1,4 @@
-# Universal AI Bootstrap
+# Universal AI Agent Contract
 
 Canonical public prompt after merge:
 https://raw.githubusercontent.com/aoblak/ai-agent-web/main/MASTER_PROMPT.md

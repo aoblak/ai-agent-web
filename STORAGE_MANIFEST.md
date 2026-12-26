@@ -27,10 +27,10 @@ This file is a storage-entry map, not a second source of truth for project conte
 - Prefer shortcuts/pointers to duplicate copies.
 - More specific repository/project rules override this navigation layer where allowed.
 
-## Canonical bootstrap
+## Canonical agent-contract
 
-- Public bootstrap URL: `https://raw.githubusercontent.com/aoblak/ai-agent-web/main/MASTER_PROMPT.md`
-- Local bootstrap version: `1.2.3`
+- Public agent-contract URL: `https://raw.githubusercontent.com/aoblak/ai-agent-web/main/MASTER_PROMPT.md`
+- Local agent-contract version: `1.2.3`
 - Prompt file: `MASTER_PROMPT.md`
 
 ## Index

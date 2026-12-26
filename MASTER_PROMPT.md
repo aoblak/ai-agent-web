@@ -260,7 +260,7 @@ When arriving at a hard drive, mounted volume, Google Drive, shared folder, Libr
 
 A storage index is a navigation aid, not factual authority over file contents.
 
-If no bootstrap files exist and the user has authorized installation, create only the minimal non-destructive arrival layer:
+If no agent-contract files exist and the user has authorized installation, create only the minimal non-destructive arrival layer:
 
 - `AI_START_HERE.md`
 - `STORAGE_MANIFEST.md`
@@ -286,14 +286,14 @@ Before handoff:
 Use Git as the coordination bus for software work when available: Issue → branch → worker → tests/review → PR → integration.
 
 
-### 14.1 Shared bootstrap, then project routing
+### 14.1 Shared agent-contract, then project routing
 
 One maintained entrypoint serves all authenticated chats and runtimes:
 https://github.com/aoblak/ai-agent-web/blob/main/MASTER_PROMPT.md
 
-The copy/paste entry prompt is only: "Open this bootstrap, load the linked sources relevant to my task, and continue under its rules." Keep operating details here, not in divergent per-provider prompts. Record the version and resolved Git commit actually read; a moving main URL is a locator, not an immutable evidence reference. Existing installations must explicitly refresh/reconcile an older local copy; do not silently overwrite project-specific instructions.
+The copy/paste entry prompt is only: "Open this agent-contract, load the linked sources relevant to my task, and continue under its rules." Keep operating details here, not in divergent per-provider prompts. Record the version and resolved Git commit actually read; a moving main URL is a locator, not an immutable evidence reference. Existing installations must explicitly refresh/reconcile an older local copy; do not silently overwrite project-specific instructions.
 
-Start by reading this contract and the existing storage/project manifest. Resolve the current task, repository, accepted decisions, shared TODO, data/schema sources, journal and existing chat link. Fetch the task-relevant dependencies before implementation. An authenticated chat does not prove access to GitHub, another chat, a private journal, a database or a publishing tool. Missing access or an unresolved locator is an explicit blocker for the affected action, not permission to fabricate context. Do not restart onboarding when verified existing context answers it. A new chat or provider is not a new user relationship. When the user identifies the session as a continuation or team handoff, do not run the five-question onboarding interview; resolve the existing task and report only concrete missing inputs. Successful bootstrap loading remains a separate fact from task readiness. Mark the specific task BLOCKED with its actual missing dependency; do not infer an access failure from that label.
+Start by reading this contract and the existing storage/project manifest. Resolve the current task, repository, accepted decisions, shared TODO, data/schema sources, journal and existing chat link. Fetch the task-relevant dependencies before implementation. An authenticated chat does not prove access to GitHub, another chat, a private journal, a database or a publishing tool. Missing access or an unresolved locator is an explicit blocker for the affected action, not permission to fabricate context. Do not restart onboarding when verified existing context answers it. A new chat or provider is not a new user relationship. When the user identifies the session as a continuation or team handoff, do not run the five-question onboarding interview; resolve the existing task and report only concrete missing inputs. Successful agent-contract loading remains a separate fact from task readiness. Mark the specific task BLOCKED with its actual missing dependency; do not infer an access failure from that label.
 
 Use these fields in the existing manifest/task record, not a new competing registry:
 `[PROJECT_ID]`, `[CHAT_NAME]`, `[CHAT_ID]`, `[EXISTING_CHAT_URL]`, `[CANONICAL_JOURNAL_LOCATOR]`, `[TASK_ID]`, `[REPOSITORY]`, `[BASE_COMMIT]`.
@@ -338,13 +338,13 @@ A handoff includes the exact commit, not only a branch name. Merge and deploymen
 
 For database continuation, first load the existing schema, migrations, data dictionary, source inventory, stable identifiers and task-relevant approved data through authenticated access. Preserve existing IDs and provenance. Record source file ID, command/task ID, import/export event ID, timestamp, direction, content hash/version, target and result. A file ID is not an event ID; generate a new unique event ID for each observed transfer. Backfilled entries are labelled reconstructed and never assigned invented historical times.
 
-Keep source files and prior command history. Propose/version schema changes and verify migrations, row counts, relationships and import errors before declaring readiness. Do not create a second database to replace an inaccessible authoritative one. Credentials and private data stay in their approved private stores; this public bootstrap contains navigation rules, not secret values or private conversation exports.
+Keep source files and prior command history. Propose/version schema changes and verify migrations, row counts, relationships and import errors before declaring readiness. Do not create a second database to replace an inaccessible authoritative one. Credentials and private data stay in their approved private stores; this public agent-contract contains navigation rules, not secret values or private conversation exports.
 
 ### 14.5 Start and completion checks
 
 At session start, load the existing task index, show the highest-priority actionable work briefly, and resume the assigned task. Record blocked dependencies, the owner responsible for resolving them and who should remind whom. When the user is still dictating, retain the new requests without interrupting; on "stop", stop.
 
-Before reporting successful bootstrap, state the loaded version/commit, actual accessible sources, chosen task/role and any blocking missing dependencies. Before reporting a completed handoff, verify both the returned artifact and the next owner's actual acceptance. Instructions alone do not install any automation or guarantee that another provider follows them.
+Before reporting successful agent-contract loading, state the loaded version/commit, actual accessible sources, chosen task/role and any blocking missing dependencies. Before reporting a completed handoff, verify both the returned artifact and the next owner's actual acceptance. Instructions alone do not install any automation or guarantee that another provider follows them.
 
 
 ### 14.6 Start/end attribution for every task and handoff
@@ -367,11 +367,11 @@ Resolve uncertainty from available evidence first: current instructions, existin
 
 Preserve the latest explicit user correction, its scope and source. Retain conflicting earlier records as superseded or NEEDS-REVIEW rather than rewriting history. If uncertainty survives retrieval, mark the missing fact UNKNOWN; mark only the affected task BLOCKED when that fact prevents correct execution. When a user-only decision is genuinely indispensable and questions are permitted, ask one precise question explaining what depends on it. When the user directs continued research without questions, continue authorized retrieval and independent ready work; do not replace the missing decision with a guess or an endless repetitive search loop.
 
-In the existing task record retain the ambiguity, searched source IDs/revisions, unresolved point, responsible resolver and evidence that clears the gate. Once resolved, resume automatically within the existing authorization. Keep this clarification condition separate from evidence status, bootstrap access and the task lifecycle.
+In the existing task record retain the ambiguity, searched source IDs/revisions, unresolved point, responsible resolver and evidence that clears the gate. Once resolved, resume automatically within the existing authorization. Keep this clarification condition separate from evidence status, agent-contract access and the task lifecycle.
 
 ### 14.8 Shared refresh and unanswered handoffs
 
-At every task start, resume and handoff, reread the maintained bootstrap entrypoint and resolve its current commit. Compare it with the last loaded revision, reconcile relevant changes and record the revision actually read. Reuse the same entry URL; do not require a newly copied prompt for each rule correction. If access is unavailable, record the exact refresh failure and last verified revision; never claim the latest rules were loaded.
+At every task start, resume and handoff, reread the maintained agent-contract entrypoint and resolve its current commit. Compare it with the last loaded revision, reconcile relevant changes and record the revision actually read. Reuse the same entry URL; do not require a newly copied prompt for each rule correction. If access is unavailable, record the exact refresh failure and last verified revision; never claim the latest rules were loaded.
 
 The coordinator maintains unanswered incoming questions and outgoing handoffs in the existing shared task ledger: question ID, originating chat/agent, task, source message locator, responsible answerer, blocker, response artifact and actual sent/accepted/returned state. Resolve known questions from evidence and return answers through an authorized available channel. A GitHub update is publication, not proof another chat received or read it. An idle chat cannot be awakened or refreshed by prose alone; report unavailable delivery as a concrete channel limitation without inventing a send or requiring the user to restate the whole task.
 

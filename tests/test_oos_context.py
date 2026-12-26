@@ -73,7 +73,7 @@ class ContextChecks(unittest.TestCase):
         self.assertEqual(before, (self.root / context.INDEX).read_bytes())
 
     def test_unknown_topic_is_explicit_gap(self):
-        result = self.cli("bootstrap", "--topic", "no-such-topic-7bd9")
+        result = self.cli("load", "--topic", "no-such-topic-7bd9")
         self.assertEqual(0, result.returncode)
         self.assertIn("UNKNOWN", json.loads(result.stdout)["context_gap"])
 
@@ -141,7 +141,7 @@ class ContextChecks(unittest.TestCase):
         self.add_event(id="TEST-0001")
         self.add_event(id="TEST-0002", recorded_at="2026-09-08T11:00:00Z")
         self.assertEqual(0, self.cli("reindex", "--write").returncode)
-        result = self.cli("bootstrap", "--topic", "example", "--max-entries", "1")
+        result = self.cli("load", "--topic", "example", "--max-entries", "1")
         data = json.loads(result.stdout)
         self.assertEqual(2, data["matching_entries"])
         self.assertTrue(data["truncated"])

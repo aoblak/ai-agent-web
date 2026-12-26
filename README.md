@@ -1,16 +1,16 @@
 # AI Agent Web
 
-Reusable operating rules and workspace bootstrap material for AI assistants across runtimes.
+Reusable operating rules and workspace agent-contract material for AI assistants across runtimes.
 
 This repository helps an assistant discover an existing workspace, distinguish evidence from assumptions, verify its available tools and report whether an action actually succeeded.
 
-**Status:** public operating contract and bootstrap tooling. Runtime instructions require the assistant's actual tool access; they do not grant web access, memory or execution capabilities.
+**Status:** public operating contract and agent-contract tooling. Runtime instructions require the assistant's actual tool access; they do not grant web access, memory or execution capabilities.
 
 ## Start here
 
 1. Read or paste [MASTER_PROMPT.md](MASTER_PROMPT.md) into your assistant environment.
 2. For a file workspace, follow [AI_START_HERE.md](AI_START_HERE.md) and adapt [STORAGE_MANIFEST.md](STORAGE_MANIFEST.md) to the existing structure.
-3. Inspect [the bootstrap installer](scripts/install_storage_bootstrap.py) before using it with your storage root.
+3. Inspect [the agent-contract installer](scripts/install_storage_contract.py) before using it with your storage root.
 
 ## Package contents
 
@@ -19,7 +19,7 @@ This public repository distributes one platform-neutral initial assistant contra
 - [MASTER_PROMPT.md](MASTER_PROMPT.md) — canonical copy/paste prompt.
 - [AI_START_HERE.md](AI_START_HERE.md) — storage/workspace arrival entrypoint.
 - [STORAGE_MANIFEST.md](STORAGE_MANIFEST.md) — storage navigation template.
-- [scripts/install_storage_bootstrap.py](scripts/install_storage_bootstrap.py) — non-destructive storage-root bootstrap/index installer.
+- [scripts/install_storage_contract.py](scripts/install_storage_contract.py) — non-destructive storage-root agent-contract/index installer.
 - [tests/test_master_prompt_contract.py](tests/test_master_prompt_contract.py) — deterministic 44 × 10 = 440 synthetic protocol-model evaluations; not 440 live provider calls.
 
 ### Runtime compatibility

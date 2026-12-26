@@ -1,4 +1,4 @@
-# Marko — OOS / Oblak ekosustav: javni bootstrap i prvi inženjerski zadatak
+# Marko — OOS / Oblak ekosustav: javni agent-contract i prvi inženjerski zadatak
 
 **Namjena:** uvod za Marka (`fiskalna123`), senior developera.  
 **Datum:** 2026-10-16  
@@ -25,7 +25,7 @@ Ja sam Marko, senior developer. Vodi me na hrvatskom kroz ovaj ekosustav, razgov
 - Ugovor načina rada: https://github.com/aoblak/ai-agent-web/blob/main/MASTER_PROMPT.md
 - Ulazak u postojeći workspace: https://github.com/aoblak/ai-agent-web/blob/main/AI_START_HERE.md
 
-Javni bootstrap **ne daje pristup** privatnom OOS kodu, privatnim GitHub repozitorijima, journalima ni tajnama. Pristup je zaseban, kontroliran korak.
+Javni agent-contract **ne daje pristup** privatnom OOS kodu, privatnim GitHub repozitorijima, journalima ni tajnama. Pristup je zaseban, kontroliran korak.
 
 ## 2. Što Aljoša zapravo gradi?
 

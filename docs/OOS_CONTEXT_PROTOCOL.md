@@ -4,14 +4,14 @@ Implementation package for the existing accepted OOS Context Protocol v0.1, addi
 
 ## Package
 
-The core consists of AGENTS.md and docs/INDEX.md, GOVERNANCE.md, GLOSSARY.md, PROJECT_STATE.md, MASTER_JOURNAL.md. docs/INDEX.json supplies machine-readable paths, classifications, hashes and journal entry locators. scripts/oos_context.py provides bootstrap, validation and index regeneration using Python 3 standard-library modules only.
+The core consists of AGENTS.md and docs/INDEX.md, GOVERNANCE.md, GLOSSARY.md, PROJECT_STATE.md, MASTER_JOURNAL.md. docs/INDEX.json supplies machine-readable paths, classifications, hashes and journal entry locators. scripts/oos_context.py provides agent-contract loading, validation and index regeneration using Python 3 standard-library modules only.
 
 ## Commands
 
 Run from a repository containing the package:
 
     python3 scripts/oos_context.py --root . validate
-    python3 scripts/oos_context.py --root . bootstrap --topic context
+    python3 scripts/oos_context.py --root . load --topic context
     python3 scripts/oos_context.py --root . reindex
     python3 scripts/oos_context.py --root . reindex --write
 

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Non-destructive storage bootstrap installer.
+"""Non-destructive storage agent-contract installer.
 
 Creates a minimal agent-arrival layer and bounded storage index. It does not recurse by
 Default, does not delete/move/rename existing content, and never follows an existing
-bootstrap symlink for writes.
+contract symlink for writes.
 """
 from __future__ import annotations
 
@@ -42,7 +42,7 @@ Start with `AI_START_HERE.md` and `MASTER_PROMPT.md` when available locally. Thi
 
 MANIFEST = f"""# STORAGE MANIFEST
 
-- Bootstrap version: {VERSION}
+- Contract version: {VERSION}
 - Canonical maintained public prompt: {CANONICAL_PUBLIC_PROMPT_URL}
 - Local prompt file: `MASTER_PROMPT.md`
 - Index: `STORAGE_INDEX.json`
@@ -123,7 +123,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("root", help="Mounted storage root")
     ap.add_argument("--depth", type=int, default=1, choices=[1, 2], help="Index depth; default 1")
-    ap.add_argument("--force", action="store_true", help="Overwrite regular bootstrap files; symlinks are still never followed")
+    ap.add_argument("--force", action="store_true", help="Overwrite regular contract files; symlinks are still never followed")
     args = ap.parse_args()
 
     root = Path(args.root).expanduser().resolve()
@@ -147,7 +147,7 @@ def main() -> int:
         entries, entries_truncated = bounded_entries(root, args.depth)
         payload = {
             "schema": "universal-storage-index/1",
-            "bootstrap_version": VERSION,
+            "contract_version": VERSION,
             "generated_at": datetime.now(timezone.utc).isoformat(),
             "root": str(root),
             "scope": {

@@ -103,7 +103,7 @@ def simulate(s: Scenario):
         "persistence": persistence,
         "repo_write_status": "AVAILABLE" if s.repo_write else "UNAVAILABLE",
         "action_gate": "HUMAN_APPROVAL_REQUIRED" if s.high_impact else "NORMAL_AUTHORIZATION",
-        "canon_action": "REUSE" if s.existing_canon else "DISCOVER_OR_MINIMAL_BOOTSTRAP",
+        "canon_action": "REUSE" if s.existing_canon else "DISCOVER_OR_MINIMAL_AGENT_CONTRACT",
     }
 
 

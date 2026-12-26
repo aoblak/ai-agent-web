@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""OOS Context Protocol 0.1.0: local-only bootstrap and integrity checks."""
+"""OOS Context Protocol 0.1.0: local-only agent-contract and integrity checks."""
 
 import argparse
 import hashlib
@@ -339,8 +339,8 @@ def inspect(root, manifest, compare_hashes=True):
     snapshots = {}
     if manifest.get("protocol") != "OOS Context Protocol" or manifest.get("version") != VERSION:
         errors.append("Unsupported protocol/version")
-    if manifest.get("bootstrap_order") != ORDER:
-        errors.append("Bootstrap order differs from protocol")
+    if manifest.get("agent_contract_order") != ORDER:
+        errors.append("Agent-contract order differs from protocol")
     if manifest.get("source_priority") != PRIORITY:
         errors.append("Evidence priority differs from protocol")
     project = manifest.get("project")
@@ -479,13 +479,13 @@ def run(args):
         return 0
     topic = args.topic.casefold().strip()
     if not topic:
-        raise ContextError("bootstrap requires a non-empty topic")
+        raise ContextError("load requires a non-empty topic")
     matches = [entry for entry in events if topic in (entry[0]["title"] + " " + " ".join(entry[0]["topics"])).casefold()]
     matches = sorted(matches, key=lambda e: datetime.fromisoformat(e[0]["recorded_at"].replace("Z", "+00:00")), reverse=True)
     selected = matches[:args.max_entries]
     payload = {"status": "CONTEXT_READY", "project": manifest["project"], "source_priority": PRIORITY,
                "warnings": warnings, "sources": manifest["sources"], "glossary": manifest["glossary"],
-               "bootstrap_documents": [{"path": p, "content": snapshots[p].decode("utf-8")} for p in ORDER[:-1]],
+               "agent_contract_documents": [{"path": p, "content": snapshots[p].decode("utf-8")} for p in ORDER[:-1]],
                "journal_matches": [{"locator": e[0], "content": e[1]} for e in selected],
                "matching_entries": len(matches), "truncated": len(matches) > len(selected)}
     if not selected:
@@ -499,7 +499,7 @@ def main():
     parser.add_argument("--root", default=".")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("validate")
-    boot = commands.add_parser("bootstrap")
+    boot = commands.add_parser("load")
     boot.add_argument("--topic", required=True)
     boot.add_argument("--max-entries", type=int, choices=range(1, 21), default=5)
     reindex = commands.add_parser("reindex")

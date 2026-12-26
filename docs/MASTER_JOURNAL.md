@@ -4,7 +4,7 @@ Role: Controlled repository-local handoff journal for OOS Context Protocol v0.1.
 
 This reusable template contains no reconstructed historical events. Append verified observations and changes using the event format in [Governance](GOVERNANCE.md); preserve recording time separately from event time. Recovering a reference to an artifact is not recovering its payload.
 
-<!-- oos:event {"id": "CTX-20260908-001", "recorded_at": "2026-09-08T15:48:11+00:00", "occurred_at": "2026-09-08T15:48:11+00:00", "actor": "Codex", "topics": ["context", "bootstrap", "governance"], "status": "VERIFIED", "visibility": "PUBLIC"} -->
+<!-- oos:event {"id": "CTX-20260908-001", "recorded_at": "2026-09-08T15:48:11+00:00", "occurred_at": "2026-09-08T15:48:11+00:00", "actor": "Codex", "topics": ["context", "load", "governance"], "status": "VERIFIED", "visibility": "PUBLIC"} -->
 ## CTX-20260908-001 — OOS context package integrity verified
 Summary: Added or integrated standardized context documents, a machine-readable index and validation. This event verifies the local context change; it makes no application/deployment or full-history recovery claim.
 Sources: aoblak/ai-agent-web@ea91e40ba2b5693cda617283a6a3852801cb9b8a; accepted OOS governance glossary@a165ad489a34c8def8f8bd819d4fa35d3bec0d88; scripts/oos_context.py; tests/test_oos_context.py.
@@ -16,8 +16,8 @@ Next: Verify repository branch/merge state before reporting adoption; applicatio
 <!-- /oos:event -->
 
 
-<!-- oos:event {"id": "CTX-20261013-001", "recorded_at": "2026-10-13T02:11:54.598856+00:00", "occurred_at": null, "actor": "Codex", "topics": ["bootstrap", "handoff", "coordination"], "status": "PROPOSED", "visibility": "PUBLIC"} -->
-## CTX-20261013-001 — Shared bootstrap with verified dependency handoffs
+<!-- oos:event {"id": "CTX-20261013-001", "recorded_at": "2026-10-13T02:11:54.598856+00:00", "occurred_at": null, "actor": "Codex", "topics": ["load", "handoff", "coordination"], "status": "PROPOSED", "visibility": "PUBLIC"} -->
+## CTX-20261013-001 — Shared agent-contract with verified dependency handoffs
 Summary: Prepare contract v1.2.0 with a short shared entry prompt, scoped journal identity, existing-chat routing, task ownership, concurrent-write rules and verified returns before dependent work. Maintain the same entry URL and remove the obsolete v1.1.0 fallback pin from new installations.
 Sources: Base aoblak/ai-agent-web@4d9e96233981089368e3ad61e406ee2d51e52797; MASTER_PROMPT.md sections 14.1–14.5; public-safe workflow requirements.
 Integrity: PASS — 440 synthetic protocol-model checks, 16 regression tests, structural context validation and installer smoke check. Structural validation retains the pre-existing unresolved portfolio-journal-baseline locator warning; no private-store access is claimed.
@@ -27,9 +27,9 @@ Rollback: Revert the adoption commit while retaining prior history.
 Next: Publish through a reviewable PR and verify the final entrypoint. Private portfolio sync tracked outside this public repository.
 <!-- /oos:event -->
 
-<!-- oos:event {"id": "CTX-20261013-002", "recorded_at": "2026-10-13T02:38:22.389169+00:00", "occurred_at": null, "actor": "Codex", "topics": ["bootstrap", "handoff"], "status": "PROPOSED", "visibility": "PUBLIC"} -->
+<!-- oos:event {"id": "CTX-20261013-002", "recorded_at": "2026-10-13T02:38:22.389169+00:00", "occurred_at": null, "actor": "Codex", "topics": ["load", "handoff"], "status": "PROPOSED", "visibility": "PUBLIC"} -->
 ## CTX-20261013-002 — Correct role assignments and task blocker interpretation
-Summary: User correction assigns systems engineering to Claude and senior full-stack implementation to Grok. Continuation sessions skip the first-run interview. Successful bootstrap loading is tracked separately from a blocked task; no access failure may be inferred from BLOCKED alone. Supersedes the prior role assignment in contract v1.2.0.
+Summary: User correction assigns systems engineering to Claude and senior full-stack implementation to Grok. Continuation sessions skip the first-run interview. Successful agent-contract loading is tracked separately from a blocked task; no access failure may be inferred from BLOCKED alone. Supersedes the prior role assignment in contract v1.2.0.
 Sources: MASTER_PROMPT.md 14.1 and 14.3; base e3bf804452a3df01a244d134a7709e1c77232849.
 Integrity: Run existing contract, context and regression checks before integration.
 Independent: User correction determines roles; the original external-worker response has not been supplied and is not diagnosed here.
@@ -38,7 +38,7 @@ Rollback: Revert this correction commit while retaining event history.
 Next: Verify publication and synchronize the corrected assignments to the existing private task journal.
 <!-- /oos:event -->
 
-<!-- oos:event {"id": "CTX-20261013-003", "recorded_at": "2026-10-13T02:39:06.533902+00:00", "occurred_at": null, "actor": "Codex", "topics": ["bootstrap", "handoff"], "status": "PROPOSED", "visibility": "PUBLIC"} -->
+<!-- oos:event {"id": "CTX-20261013-003", "recorded_at": "2026-10-13T02:39:06.533902+00:00", "occurred_at": null, "actor": "Codex", "topics": ["load", "handoff"], "status": "PROPOSED", "visibility": "PUBLIC"} -->
 ## CTX-20261013-003 — Correct provisional role interpretation before adoption
 Summary: Latest user clarification assigns systems engineering AND full-stack development to Claude, and independent audit/review to Grok. This supersedes the role interpretation in CTX-20261013-002 before its branch was merged. Prior history is retained.
 Sources: MASTER_PROMPT.md 14.3; same correction PR and latest explicit user clarification.
@@ -49,7 +49,7 @@ Rollback: Revert this correction as a Git change, retaining historical events.
 Next: Verify corrected roles on the published source, then synchronize the existing private task journal.
 <!-- /oos:event -->
 
-<!-- oos:event {"id": "CTX-20261013-004", "recorded_at": "2026-10-13T02:42:13.804422+00:00", "occurred_at": null, "actor": "Codex", "topics": ["bootstrap", "attribution"], "status": "PROPOSED", "visibility": "PUBLIC"} -->
+<!-- oos:event {"id": "CTX-20261013-004", "recorded_at": "2026-10-13T02:42:13.804422+00:00", "occurred_at": null, "actor": "Codex", "topics": ["load", "attribution"], "status": "PROPOSED", "visibility": "PUBLIC"} -->
 ## CTX-20261013-004 — Task start/end attribution
 Summary: Add START/END attribution linking task, chat, executor, exposed model, mode, subscription plan, timestamps and versioned evidence in the existing event store. Do not infer hidden model identity or fabricate active work time.
 Sources: User-directed attribution requirement; MASTER_PROMPT.md 14.6; previous published contract v1.2.1.
@@ -60,7 +60,7 @@ Rollback: Revert this adoption commit while retaining event history.
 Next: Verify the published contract and use the start/end fields in the existing task journal.
 <!-- /oos:event -->
 
-<!-- oos:event {"id": "CTX-20261013-005", "recorded_at": "2026-10-13T02:51:22.168132+00:00", "occurred_at": null, "actor": "Codex", "topics": ["bootstrap", "clarification", "retrieval", "handoff"], "status": "PROPOSED", "visibility": "PUBLIC"} -->
+<!-- oos:event {"id": "CTX-20261013-005", "recorded_at": "2026-10-13T02:51:22.168132+00:00", "occurred_at": null, "actor": "Codex", "topics": ["load", "clarification", "retrieval", "handoff"], "status": "PROPOSED", "visibility": "PUBLIC"} -->
 ## CTX-20261013-005 — Retrieve-first clarification and shared refresh
 Summary: Add internal clarity gate, source retrieval before user questions, same-URL refresh on resume/handoff, unanswered-question ownership and fragment-to-context links in existing stores. Reconcile current role projection without deleting historical events.
 Sources: Explicit current user directions; MASTER_PROMPT.md sections 14.7–14.9; base 5e2495a3f1d3d553f8984256bfca7ecc48207f5c. Private historical sources remain private.
@@ -74,7 +74,7 @@ Next: Verify publication; synchronize existing portfolio journal; full historica
 
 <!-- oos:event {"id": "CTX-20261013-006", "recorded_at": "2026-10-13T07:07:52.202629+00:00", "occurred_at": "2026-10-13T07:07:52.202629+00:00", "actor": "Codex", "topics": ["handoff", "gate", "tests"], "status": "PROPOSED", "visibility": "PUBLIC", "task_id": "github:993693501/issues/9", "phase_id": "IMPL-01", "event_kind": "IMPLEMENTATION-RECORD", "model_id": "UNKNOWN", "chat_id": "UNKNOWN"} -->
 ## CTX-20261013-006 — Executable handoff precondition prepared for review
-Summary: Extend the existing Python context tool with a read-only handoff-gate and guarded_continue API over structured events in the existing journal. Issue #9 owns the task; no parallel ledger or bootstrap is introduced. Contract remains v1.2.3.
+Summary: Extend the existing Python context tool with a read-only handoff-gate and guarded_continue API over structured events in the existing journal. Issue #9 owns the task; no parallel ledger or agent-contract is introduced. Contract remains v1.2.3.
 Sources: https://github.com/aoblak/ai-agent-web/issues/9; base 90c92bc9228fe52ef1efd9cc2f39034498079c3a; scripts/oos_context.py; tests/test_handoff_gate.py; docs/OOS_CONTEXT_PROTOCOL.md.
 Integrity: 28 focused handoff tests passed before this record; full regression/index/CI verification follows before delivery. Reindex is a derived manifest update, not approval of recorded claims.
 Independent: Existing contract and provider main/issue state inspected; reviewer/caller identity authentication remains outside this local gate. No external independent agent review has occurred.
@@ -85,7 +85,7 @@ Next: Review and verify CI; authenticated transport, writer authorization, trans
 
 <!-- oos:event {"id": "CTX-20261013-LOCATORS-START", "recorded_at": "2026-10-13T07:31:16.327832+00:00", "occurred_at": null, "actor": "ChatGPT/Codex", "topics": ["context", "provenance"], "status": "PROPOSED", "visibility": "PUBLIC"} -->
 ## CTX-20261013-LOCATORS-START — Source locator reconciliation
-Summary: START; task CONTEXT-LOCATORS; owner ChatGPT/Codex; attempt 1. Scope: existing index, glossary provenance, state and local journal. Bootstrap 1.2.3 read at 90c92bc9228fe52ef1efd9cc2f39034498079c3a. Chat ID, model ID, original request timestamp and external reviewer: UNKNOWN. Earlier read-only discovery preceded this event; no historical start time is invented.
+Summary: START; task CONTEXT-LOCATORS; owner ChatGPT/Codex; attempt 1. Scope: existing index, glossary provenance, state and local journal. Agent-contract 1.2.3 read at 90c92bc9228fe52ef1efd9cc2f39034498079c3a. Chat ID, model ID, original request timestamp and external reviewer: UNKNOWN. Earlier read-only discovery preceded this event; no historical start time is invented.
 Sources: Current repository base and its existing source records; user authorized continuation.
 Integrity: Baseline structural validation PASS; pytest unavailable in this runtime.
 Independent: Existing GitHub PRs inspected; PR #10 is a separate handoff-gate change and is not modified.
@@ -96,7 +96,7 @@ Next: Reconcile source evidence and run the repository unittest suite.
 
 <!-- oos:event {"id": "CTX-20261013-LOCATORS-END", "recorded_at": "2026-10-13T07:31:42.504397+00:00", "occurred_at": null, "actor": "ChatGPT/Codex", "topics": ["context", "provenance"], "status": "PROPOSED", "visibility": "PUBLIC"} -->
 ## CTX-20261013-LOCATORS-END — Source reconciliation prepared for review
-Summary: END of local implementation attempt 1, task CONTEXT-LOCATORS. Five existing documentation/index files updated; bootstrap 1.2.3 retained. No portfolio master created or changed. Model ID, chat ID and measured active duration remain UNKNOWN. Publication/acceptance must be verified from the eventual PR; this event does not claim merge.
+Summary: END of local implementation attempt 1, task CONTEXT-LOCATORS. Five existing documentation/index files updated; agent-contract 1.2.3 retained. No portfolio master created or changed. Model ID, chat ID and measured active duration remain UNKNOWN. Publication/acceptance must be verified from the eventual PR; this event does not claim merge.
 Sources: Base 90c92bc9228fe52ef1efd9cc2f39034498079c3a; pinned public glossary snapshot; existing historical source records. Original proposal attributed by the user to Manus; this correction and verification by ChatGPT/Codex.
 Integrity: PASS — 16 unittest regression tests; 440 synthetic contract checks; structural validation with two explicit unresolved-source warnings. pytest was unavailable; the repository native unittest runner was used.
 Independent: Historical glossary body compared with the existing public snapshot, equal apart from trailing whitespace; source content SHA-256 51c82c416ca837f18408276599f2b959d8caf65b7fa8acc48cbe972463a4a7ba. Pinned full snapshot hash separately verified against Git. No independent-agent review claimed.
@@ -105,7 +105,7 @@ Rollback: Revert the eventual change commit; preserve earlier journal history.
 Next: Publish draft PR, verify remote bytes, obtain independent review and merge approval, then validate main. Portfolio synchronization remains PENDING-MJ-SYNC; no external-agent receipt is claimed.
 <!-- /oos:event -->
 
-<!-- oos:event {"id": "CTX-20261017-MARKO-GIT-START", "recorded_at": "2026-10-17T03:13:59.404394+02:00", "occurred_at": "2026-10-17T03:13:59.404394+02:00", "actor": "OpenAI Codex", "topics": ["bootstrap", "handoff", "collaborator"], "status": "PROPOSED", "visibility": "PUBLIC"} -->
+<!-- oos:event {"id": "CTX-20261017-MARKO-GIT-START", "recorded_at": "2026-10-17T03:13:59.404394+02:00", "occurred_at": "2026-10-17T03:13:59.404394+02:00", "actor": "OpenAI Codex", "topics": ["load", "handoff", "collaborator"], "status": "PROPOSED", "visibility": "PUBLIC"} -->
 ## CTX-20261017-MARKO-GIT-START — Clarify existing collaborator Git entry
 Summary: Task MARKO-GIT-20261017; prepare a documentation-only continuation under the user request to continue Git cooperation. Role coordinator. Runtime reports GPT-6; exact build, mode, subscription and measured active time UNKNOWN. No message to the collaborator is sent by this change.
 Sources: Base 162a4ceeb0eba22e6eacf4e9fa7b247d8707b8ed; existing MARKO-START-HERE.md; PR #10 head 4a71d44acf4f402ceee16fc3a0f4172555e70785; PR #12 head 132984baa8d825c7652a2c2bea21468144570f76.
@@ -116,7 +116,7 @@ Rollback: Revert this documentation commit.
 Next: Add explicit source versions, Git return/receipt fields and direct-chat limitations to the existing Marko entry.
 <!-- /oos:event -->
 
-<!-- oos:event {"id": "CTX-20261017-MARKO-GIT-END", "recorded_at": "2026-10-17T03:14:18.203994+02:00", "occurred_at": "2026-10-17T03:14:18.203994+02:00", "actor": "OpenAI Codex", "topics": ["bootstrap", "handoff", "collaborator"], "status": "VERIFIED", "visibility": "PUBLIC"} -->
+<!-- oos:event {"id": "CTX-20261017-MARKO-GIT-END", "recorded_at": "2026-10-17T03:14:18.203994+02:00", "occurred_at": "2026-10-17T03:14:18.203994+02:00", "actor": "OpenAI Codex", "topics": ["load", "handoff", "collaborator"], "status": "VERIFIED", "visibility": "PUBLIC"} -->
 ## CTX-20261017-MARKO-GIT-END — Git collaboration procedure prepared and checked
 Summary: Task MARKO-GIT-20261017 END for local preparation. Added a Git cooperation section to the existing Marko entry and linked the verified public portfolio synchronization in project state. Same actor as START; precise model build/mode/plan and measured active time UNKNOWN. Output is a documentation procedure, not a live bridge or collaborator receipt.
 Sources: MARKO-START-HERE.md section 8; public portfolio PR #13 merge 12df0e9688fa4e61d257659f6749c8a7ae803f80; candidate PR #10 and #12 immutable sources recorded in START.
